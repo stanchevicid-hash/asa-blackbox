@@ -24,8 +24,8 @@ Take a photo of the Driver Hub screen and/or the page for every ⚠️ and ❌.
 
 | # | Do | You should see |
 |---|---|---|
-| 1 | Pick **ASA Black Box**, INIT (not START) | 🟢 "Every match is recorded (hooked in at power-on)" and the line "RESULTS: … :8099" |
-| 2 | Phone on the robot Wi-Fi, open the address from step 1 | the page with the ASA logo, a green "robot online" dot at the top |
+| 1 | Pick **ASA Black Box**, INIT (not START) | 🟢 "Every match is recorded (hooked in at power-on)" and "Competition mode (B): ● ON" |
+| 2 | Press **B** (competition mode OFF): the line "RESULTS: … :8099" appears. Phone on the robot Wi-Fi, open that address | the page with the ASA logo, a green "robot online" dot at the top |
 | 3 | In ASA Black Box: **RB** to "Recording test", START. The robot does not move, ~16 s | three green lines: the loop with recording about the same as without; about the expected number of samples; encoders read on every motor |
 | 4 | Robot on the stand. ASA Black Box → "Health check", START, **Y** | a green "OK … encoder counts up" for every motor. Red or yellow is a real finding: a wire, a port or a direction |
 | 5 | Run **your own** TeleOp: INIT, START, drive a minute, STOP | live graphs on the page while driving (the "Live" tab); after STOP it opens the recording named after your TeleOp |
@@ -80,6 +80,14 @@ A code review found these bugs. The fixes pass the tests on a computer, but nobo
 | # | Do | You should see |
 |---|---|---|
 | 2.6.1 | Run a TeleOp that has its own Black Box | **one** recording per run, not two |
+
+### 2.7 Competition mode (FTC rule R704 D)
+
+| # | Do | You should see |
+|---|---|---|
+| 2.7.1 | ASA Black Box, INIT, **B** until "Competition mode (B): ● ON" | the page in the phone stops answering within seconds |
+| 2.7.2 | Restart Robot, INIT again | still "● ON" (remembered); the page does not open |
+| 2.7.3 | Run your TeleOp, then **B** → OFF and open the page | the recording of that run is there |
 
 ## 3. "Remove ASA" (at the very end, on a copy or when you no longer need ASA)
 

@@ -18,8 +18,12 @@ public final class Dashboard {
     private static Method put, send;
     private static long lastNs;
 
-    /** True when FTC Dashboard is on the classpath and running. */
+    /** Competition mode: nothing goes to FTC Dashboard (FTC rule R704 D: data leaves the robot only via the Driver Station). */
+    public static volatile boolean off;
+
+    /** True when FTC Dashboard is on the classpath and running (and competition mode is off). */
     public static synchronized boolean available() {
+        if (off) return false;
         if (!tried) {
             tried = true;
             try {

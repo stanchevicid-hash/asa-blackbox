@@ -55,8 +55,8 @@ Parcurgeți pașii în ordine. Dacă la fiecare pas vedeți ce scrie în dreapta
 
 | # | Ce faceți | Ce trebuie să vedeți |
 |---|---|---|
-| 1 | **Restart Robot**, apoi alegeți **ASA Black Box** și apăsați INIT (încă nu START) | 🟢 „Fiecare meci se înregistrează (conectat la pornire)” și rândul „REZULTATE: … :8099” |
-| 2 | Telefon sau laptop pe Wi-Fi-ul robotului, deschideți adresa de la pasul 1 | pagina cu logo-ul ASA, sus un punct verde „conectat” |
+| 1 | **Restart Robot**, apoi alegeți **ASA Black Box** și apăsați INIT (încă nu START) | 🟢 „Fiecare meci se înregistrează (conectat la pornire)” și „Mod competiție (B): ● PORNIT” |
+| 2 | Apăsați **B** (modul competiție OPRIT): apare rândul „REZULTATE: … :8099”. Telefon sau laptop pe Wi-Fi-ul robotului, deschideți adresa | pagina cu logo-ul ASA, sus un punct verde „conectat” |
 | 3 | În ASA Black Box: **RB** până la „Test înregistrare”, START. Robotul nu se mișcă, ~16 s | trei rânduri verzi: ciclul cu înregistrare aproape ca fără ea, cam câte măsurători se așteptau, encoderele citite la toate motoarele |
 | 4 | Ridicați robotul. ASA Black Box → „Verificare robot”, START, **Y** | la fiecare motor un rând verde „OK … encoderul numără în sus”. Roșu sau galben e o problemă reală: fir, port sau direcție |
 | 5 | Porniți **TeleOp-ul vostru** ca de obicei: INIT, START, conduceți un minut, STOP | pe pagină, în timpul condusului, „Acum” cu grafice; după STOP se deschide singură înregistrarea cu numele programului |
@@ -161,8 +161,11 @@ Oprire sau pornire: programul **ASA Black Box**, butonul **Y** la INIT. Fără c
 ciclului, valorile voastre (ținte, stări) și evenimentele. Pentru ele adăugați cele 4 rânduri din secțiunea 4.
 
 **La competiții:** înregistrarea merge singură, nu are nevoie de telefon. În timpul meciului nu conectați telefoane sau
-laptopuri la Wi-Fi-ul robotului: pe el Driver Station comandă robotul (și regulile FTC o interzic). Uitați-vă la
-înregistrări în boxe, după meci. Cât timp programul merge, pagina nu trimite fișiere mari, ca să nu ocupe Wi-Fi-ul.
+laptopuri la Wi-Fi-ul robotului: pe el Driver Station comandă robotul. **Modul competiție (pornit implicit):**
+regula FTC R704 D permite trimiterea datelor prin Wi-Fi doar prin aplicația Driver Station (FTC Dashboard e interzis
+la competiții). În modul competiție pagina cu rezultate și legătura cu FTC Dashboard nu pornesc deloc: ASA nu
+folosește Wi-Fi-ul. Fiecare meci tot se înregistrează pe Control Hub. În atelier apăsați **B** la INIT în
+„ASA Black Box” ca să opriți modul și să deschideți pagina; înainte de competiție, din nou **B**.
 
 ---
 

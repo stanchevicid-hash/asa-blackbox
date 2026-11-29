@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1 (not released yet)
+
+- **Competition mode, on by default.** FTC rule R704 D lets a robot send data over its Wi-Fi only through the Driver
+  Station app (FTC Dashboard is forbidden at events). In competition mode the results page (port 8099) and the FTC
+  Dashboard bridge do not start at all; every match is still recorded to the Control Hub and the Driver Hub screens
+  work as usual. **B** in the INIT of "ASA Black Box" or "ASA SysId" switches it (FIRST/asa/competition.txt), and the
+  screen always shows which one is on. Up to 1.5.0 the page started by itself at power-on: update before an event.
+
 ## 1.5.0 (2026-11-21)
 
 Not yet run on a real robot: the results of our robot test come in 1.5.1. Anything odd? Switch the automatic

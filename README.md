@@ -62,8 +62,8 @@ Go through the steps in order. If each step shows what the right column says, ev
 
 | # | Do | You should see |
 |---|---|---|
-| 1 | **Restart Robot**, then pick **ASA Black Box** and press INIT (not START yet) | 🟢 "Every match is recorded (hooked in at power-on)" and the line "RESULTS: … :8099" |
-| 2 | Phone or laptop on the robot Wi-Fi, open the address from step 1 | the page with the ASA logo, a green "robot online" dot at the top |
+| 1 | **Restart Robot**, then pick **ASA Black Box** and press INIT (not START yet) | 🟢 "Every match is recorded (hooked in at power-on)" and "Competition mode (B): ● ON" |
+| 2 | Press **B** (competition mode OFF): the line "RESULTS: … :8099" appears. Phone or laptop on the robot Wi-Fi, open that address | the page with the ASA logo, a green "robot online" dot at the top |
 | 3 | In ASA Black Box: **RB** to "Recording test", START. The robot does not move, ~16 s | three green lines: the loop with recording about the same as without, about the expected number of samples, encoders read on every motor |
 | 4 | Lift the robot. ASA Black Box → "Health check", START, **Y** | a green "OK … encoder counts up" for every motor. Red or yellow is a real finding: a wire, a port or a direction |
 | 5 | Run **your own** TeleOp as usual: INIT, START, drive a minute, STOP | while driving, the page shows "Live" graphs; after STOP it opens the recording named after your OpMode |
@@ -100,9 +100,11 @@ How it stays out of the way during a match:
 - INIT then STOP without START is not kept; the newest 300 recordings are kept on the Control Hub, older ones are
   deleted (center of gravity results and battery history are never deleted).
 
-**At competitions:** the recording needs no phone. During a match do not connect phones or laptops to the robot
-Wi-Fi: the Driver Station drives the robot over it (and FTC rules forbid it). Look at recordings in the pits. While
-a program drives, the page does not send big files, so it never takes the Wi-Fi.
+**At competitions: competition mode (on by default).** FTC rule R704 D lets a robot send data over its Wi-Fi only
+through the Driver Station app (FTC Dashboard is forbidden at events). So in competition mode the results page and
+the FTC Dashboard bridge do not run at all: nothing of ASA uses the Wi-Fi. Every match is still recorded to the
+Control Hub and the Driver Hub screens work as usual. Back at the workshop, press **B** in the INIT of
+"ASA Black Box" to switch competition mode off and open the page; press **B** again before the next event.
 
 Switch it off or on in the **ASA Black Box** program: **Y** at INIT. Without your code it cannot see your loop time,
 your own values (targets, states) or your events: for those, add the 4 lines below.

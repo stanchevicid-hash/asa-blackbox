@@ -29,7 +29,7 @@ public class AsaBlackBoxOpMode extends LinearOpMode {
     /** The same text in English, Russian and Romanian; picks the chosen language. */
     static String tr(String en, String ru, String ro) { return lang == 1 ? ru : lang == 2 ? ro : en; }
 
-    private final boolean[] last = new boolean[4];
+    private final boolean[] last = new boolean[5];
 
     @Override
     public void runOpMode() {
@@ -52,6 +52,8 @@ public class AsaBlackBoxOpMode extends LinearOpMode {
             if (edge(1, gamepad1.right_bumper)) mode = (mode + 1) % 4;
             if (edge(2, gamepad1.x)) { lang = (lang + 1) % LANGS.length; write(langFile, LANGS[lang].toLowerCase()); }
             if (edge(3, gamepad1.y)) { auto = !auto; AsaAutoRecorder.setEnabled(auto); }
+            if (edge(4, gamepad1.b)) web = AsaWeb.setCompetition(!AsaWeb.competition());
+            boolean comp = AsaWeb.competition();
             String[] modes = {tr("Health check", "Проверка робота", "Verificare robot"), tr("Center of gravity", "Центр тяжести", "Centrul de greutate"),
                     tr("Recording test", "Проверка записи", "Test înregistrare"), tr("Remove ASA", "Удалить ASA", "Șterge ASA")};
             StringBuilder menu = new StringBuilder();
@@ -68,7 +70,15 @@ public class AsaBlackBoxOpMode extends LinearOpMode {
                     : Html.lv('y', tr("Recording hooked in only now: press Restart Robot once", "Запись подключилась только сейчас: один раз нажмите Restart Robot", "Înregistrarea s-a conectat abia acum: apăsați o dată Restart Robot")));
             telemetry.addLine(Html.dim(lastRec == null ? tr("No recordings yet", "Записей пока нет", "Încă nu sunt înregistrări")
                     : tr("Newest recording: ", "Последняя запись: ", "Ultima înregistrare: ") + lastRec));
-            telemetry.addLine(web.error().isEmpty() ? Html.dim(FtcBlackBox.resultsHint()) : Html.lv('r', web.error()));
+            // FTC rule R704 D: at events data leaves the robot over Wi-Fi only through the Driver Station
+            telemetry.addLine(Html.dim(tr("Competition mode (B): ", "Режим соревнования (B): ", "Mod competiție (B): "))
+                    + (comp ? Html.c(Html.GREEN, "● " + tr("ON", "ВКЛ", "PORNIT")) : Html.c(Html.GRAY, "○ " + tr("OFF", "ВЫКЛ", "OPRIT"))));
+            telemetry.addLine(comp ? Html.dim(tr("No Wi-Fi page (rule R704): recordings stay on the hub. At the workshop press B to see them.",
+                            "Без страницы по Wi-Fi (правило R704): записи остаются на хабе. В мастерской нажмите B, чтобы их посмотреть.",
+                            "Fără pagină prin Wi-Fi (regula R704): înregistrările rămân pe hub. În atelier apăsați B ca să le vedeți."))
+                    : !web.error().isEmpty() ? Html.lv('r', web.error())
+                    : Html.dim(FtcBlackBox.resultsHint()) + "\n" + Html.lv('y', tr("Switch competition mode on (B) before an event.",
+                            "Перед соревнованием включите режим соревнования (B).", "Înainte de competiție porniți modul competiție (B).")));
             telemetry.addLine("");
             if (mode == 0) health.initLoop();
             else if (mode == 1) cog.initLoop();

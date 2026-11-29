@@ -41,8 +41,38 @@ public final class AsaWeb {
 
     private AsaWeb(File dir) { this.dir = dir; }
 
-    /** Start once (later calls return the running server). */
-    public static synchronized AsaWeb start() { return start(Recorder.defaultDir(), DEFAULT_PORT); }
+    /**
+     * Start once (later calls return the running server). In competition mode (the default) nothing starts: FTC rule
+     * R704 D lets data leave the robot over its Wi-Fi only through the Driver Station app, so the page and the
+     * FTC Dashboard bridge stay off and the recordings simply stay on the hub. The returned object is not running.
+     */
+    public static synchronized AsaWeb start() {
+        boolean comp = competition();
+        org.asa.tools.core.Dashboard.off = comp;
+        if (comp) { stop(); return new AsaWeb(Recorder.defaultDir()); }
+        return start(Recorder.defaultDir(), DEFAULT_PORT);
+    }
+
+    private static File competitionFile() { return new File(Recorder.defaultDir(), "competition.txt"); }
+
+    /** Competition mode: on unless switched off ("off" in FIRST/asa/competition.txt). */
+    public static boolean competition() {
+        try {
+            BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(competitionFile()), "UTF-8"));
+            try { String s = r.readLine(); return s == null || !s.trim().equals("off"); } finally { r.close(); }
+        } catch (Exception missing) { return true; }
+    }
+
+    /** Switches competition mode and applies it at once: on stops the page, off starts it. */
+    public static synchronized AsaWeb setCompetition(boolean on) {
+        try {
+            File f = competitionFile();
+            f.getParentFile().mkdirs();
+            java.io.Writer w = new java.io.OutputStreamWriter(new java.io.FileOutputStream(f), "UTF-8");
+            try { w.write(on ? "on" : "off"); } finally { w.close(); }
+        } catch (Exception ignored) {}
+        return start();
+    }
 
     public static synchronized AsaWeb start(File dir, int port) {
         if (instance != null) return instance;

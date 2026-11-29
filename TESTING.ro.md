@@ -24,8 +24,8 @@ La fiecare ⚠️ și ❌ faceți o poză la ecranul Driver Hub și/sau la pagin
 
 | # | Ce faceți | Ce trebuie să vedeți |
 |---|---|---|
-| 1 | Alegeți **ASA Black Box**, INIT (fără START) | 🟢 „Every match is recorded (hooked in at power-on)” și rândul „RESULTS: … :8099” |
-| 2 | Telefonul în Wi-Fi-ul robotului, deschideți adresa de la pasul 1 | pagina cu logoul ASA, un punct verde „robot online” sus |
+| 1 | Alegeți **ASA Black Box**, INIT (fără START) | 🟢 „Every match is recorded (hooked in at power-on)” și „Competition mode (B): ● ON” |
+| 2 | Apăsați **B** (modul competiție OPRIT): apare rândul „RESULTS: … :8099”. Telefonul în Wi-Fi-ul robotului, deschideți adresa | pagina cu logoul ASA, un punct verde „robot online” sus |
 | 3 | În ASA Black Box: **RB** până la „Recording test”, START. Robotul nu se mișcă, ~16 s | trei rânduri verzi: ciclul cu înregistrare cam la fel ca fără; cam numărul așteptat de măsurători; encoderele citite la fiecare motor |
 | 4 | Robotul pe suport. ASA Black Box → „Health check”, START, **Y** | un „OK … encoder counts up” verde la fiecare motor. Roșu sau galben e o problemă reală: un cablu, un port sau o direcție |
 | 5 | Rulați **propriul** TeleOp: INIT, START, conduceți un minut, STOP | în timpul mersului, grafice live pe pagină (fila „Live” / „Acum”); după STOP se deschide înregistrarea cu numele TeleOp-ului vostru |
@@ -80,6 +80,14 @@ Le-a găsit o verificare a codului. Reparațiile trec testele pe calculator, dar
 | # | Ce faceți | Ce trebuie să vedeți |
 |---|---|---|
 | 2.6.1 | Rulați un TeleOp care are propriul Black Box | **o singură** înregistrare pe rulare, nu două |
+
+### 2.7 Modul competiție (regula FTC R704 D)
+
+| # | Ce faceți | Ce trebuie să vedeți |
+|---|---|---|
+| 2.7.1 | ASA Black Box, INIT, **B** până la „Competition mode (B): ● ON” | pagina din telefon nu mai răspunde în câteva secunde |
+| 2.7.2 | Restart Robot, din nou INIT | tot „● ON” (ținut minte); pagina nu se deschide |
+| 2.7.3 | Rulați TeleOp-ul, apoi **B** → OFF și deschideți pagina | înregistrarea rulării e acolo |
 
 ## 3. „Șterge ASA” (la final, pe o copie sau când nu mai aveți nevoie de ASA)
 
