@@ -2,6 +2,13 @@
 
 ## 1.5.1 (not released yet)
 
+- **New mode "Pre-match" (first in the list): 20 s in the pits, on the Driver Hub only.** Before START: the team's
+  OnBot Java code against the robot's active configuration, every `hardwareMap` name (`get(X.class, "n")`,
+  `dcMotor.get("n")`, `get("n")`, names in constants, also from other files): missing names with "did you mean",
+  a device configured as another type, and a file with none of its names in this configuration as one yellow line
+  (another robot's program); battery, every hub, IMU; the last match's problems in plain words. After START, hold A:
+  each motor turns briefly (0.3, 0.6 s), release stops; modes restored. Uses HardwareMap.getAllNames(), which starts
+  no device (getAll() initializes I2C sensors). Tested in test/PreMatchTest and on our team's real code (9 files).
 - **Competition mode, on by default.** FTC rule R704 D lets a robot send data over its Wi-Fi only through the Driver
   Station app (FTC Dashboard is forbidden at events). In competition mode the results page (port 8099) and the FTC
   Dashboard bridge do not start at all; every match is still recorded to the Control Hub and the Driver Hub screens

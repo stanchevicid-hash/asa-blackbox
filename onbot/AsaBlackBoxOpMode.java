@@ -14,7 +14,7 @@ import java.io.FileWriter;
 /**
  * The one ASA Black Box program on the Driver Hub. No code to write.
  *
- * INIT: LB / RB = mode (Health check, Center of gravity, Recording test, Remove ASA), X = language (EN, RU, RO), Y = automatic
+ * INIT: LB / RB = mode (Pre-match, Health check, Center of gravity, Recording test, Remove ASA), X = language (EN, RU, RO), Y = automatic
  * recording on / off, then the mode's own settings. The screen also says whether the automatic recording is hooked in,
  * the newest recording and whether the results page runs.
  * START runs the chosen mode. The results page starts by itself: http://192.168.43.1:8099/ on the robot Wi-Fi.
@@ -37,7 +37,7 @@ public class AsaBlackBoxOpMode extends LinearOpMode {
         File langFile = new File(dir, "lang.txt"), modeFile = new File(dir, "mode.txt");
         lang = Math.max(0, java.util.Arrays.asList(LANGS).indexOf(read(langFile).toUpperCase()));
         String saved = read(modeFile);
-        int mode = "cog".equals(saved) ? 1 : "test".equals(saved) ? 2 : 0;
+        int mode = "health".equals(saved) ? 1 : "cog".equals(saved) ? 2 : "test".equals(saved) ? 3 : 0;   // 0 = Pre-match
         AsaWeb web = AsaWeb.start();
         boolean atBoot = AsaAutoRecorder.installed();   // hooked in when the robot app started (not only now)
         AsaAutoRecorder.installFromOpMode();   // in case the robot was not restarted since the library was installed
@@ -45,16 +45,17 @@ public class AsaBlackBoxOpMode extends LinearOpMode {
         boolean auto = AsaAutoRecorder.enabled();
 
         telemetry.setDisplayFormat(Telemetry.DisplayFormat.HTML);   // colors on the Driver Hub (as the SDK's own samples do)
+        AsaPreMatchCheck pre = new AsaPreMatchCheck(this);
         AsaHealthCheck health = new AsaHealthCheck(this);
         AsaCenterOfGravity cog = new AsaCenterOfGravity(this);
         while (!isStarted() && !isStopRequested()) {
-            if (edge(0, gamepad1.left_bumper)) mode = (mode + 3) % 4;
-            if (edge(1, gamepad1.right_bumper)) mode = (mode + 1) % 4;
+            if (edge(0, gamepad1.left_bumper)) mode = (mode + 4) % 5;
+            if (edge(1, gamepad1.right_bumper)) mode = (mode + 1) % 5;
             if (edge(2, gamepad1.x)) { lang = (lang + 1) % LANGS.length; write(langFile, LANGS[lang].toLowerCase()); }
             if (edge(3, gamepad1.y)) { auto = !auto; AsaAutoRecorder.setEnabled(auto); }
             if (edge(4, gamepad1.b)) web = AsaWeb.setCompetition(!AsaWeb.competition());
             boolean comp = AsaWeb.competition();
-            String[] modes = {tr("Health check", "Проверка робота", "Verificare robot"), tr("Center of gravity", "Центр тяжести", "Centrul de greutate"),
+            String[] modes = {tr("Pre-match", "Перед матчем", "Înainte de meci"), tr("Health check", "Проверка робота", "Verificare robot"), tr("Center of gravity", "Центр тяжести", "Centrul de greutate"),
                     tr("Recording test", "Проверка записи", "Test înregistrare"), tr("Remove ASA", "Удалить ASA", "Șterge ASA")};
             StringBuilder menu = new StringBuilder();
             for (int i = 0; i < modes.length; i++) menu.append(i > 0 ? Html.gap() : "").append(i == mode ? Html.pick(modes[i]) : Html.dim(modes[i]));
@@ -80,9 +81,10 @@ public class AsaBlackBoxOpMode extends LinearOpMode {
                     : Html.dim(FtcBlackBox.resultsHint()) + "\n" + Html.lv('y', tr("Switch competition mode on (B) before an event.",
                             "Перед соревнованием включите режим соревнования (B).", "Înainte de competiție porniți modul competiție (B).")));
             telemetry.addLine("");
-            if (mode == 0) health.initLoop();
-            else if (mode == 1) cog.initLoop();
-            else if (mode == 3) {
+            if (mode == 0) pre.initLoop();
+            else if (mode == 1) health.initLoop();
+            else if (mode == 2) cog.initLoop();
+            else if (mode == 4) {
                 telemetry.addLine(Html.lv('r', tr("Removes ASA Black Box from this robot: its recordings and settings (folder FIRST/asa) and its files in OnBot Java.",
                         "Удаляет ASA Black Box с этого робота: записи и настройки (папка FIRST/asa) и файлы библиотеки в OnBot Java.",
                         "Șterge ASA Black Box de pe acest robot: înregistrările și setările (folderul FIRST/asa) și fișierele bibliotecii din OnBot Java.")));
@@ -96,9 +98,9 @@ public class AsaBlackBoxOpMode extends LinearOpMode {
             telemetry.update();
             idle();
         }
-        if (mode < 3) write(modeFile, mode == 0 ? "health" : mode == 1 ? "cog" : "test");   // deleting is never the default next time
+        if (mode < 4) write(modeFile, mode == 0 ? "prematch" : mode == 1 ? "health" : mode == 2 ? "cog" : "test");   // deleting is never the default next time
         if (isStopRequested()) return;
-        if (mode == 0) health.run(); else if (mode == 1) cog.run(); else if (mode == 2) AsaAutoRecorder.selfTest(this); else removeAsa();
+        if (mode == 0) pre.run(); else if (mode == 1) health.run(); else if (mode == 2) cog.run(); else if (mode == 3) AsaAutoRecorder.selfTest(this); else removeAsa();
     }
 
     /**

@@ -19,6 +19,10 @@ jobs:
         run: |
           javac --release 8 -d out-feat src/org/asa/tools/core/*.java src/org/asa/tools/blackbox/*.java test/BlackBoxFeaturesTest.java
           java -cp out-feat BlackBoxFeaturesTest
+      - name: Pre-match - code vs configuration (every hardwareMap name), last match problems
+        run: |
+          javac --release 8 -d out-pre src/org/asa/tools/core/*.java src/org/asa/tools/blackbox/*.java test/PreMatchTest.java
+          java -cp out-pre PreMatchTest
       - name: Remove ASA deletes only ASA files - never a team's file, never what SysId needs, nothing while used
         run: |
           javac --release 8 -d out-rm src/org/asa/tools/core/*.java src/org/asa/tools/blackbox/*.java test/RemoverTest.java

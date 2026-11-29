@@ -17,7 +17,7 @@ Take a photo of the Driver Hub screen and/or the page for every ⚠️ and ❌.
 |---|---|---|
 | 0.1 | Laptop on the robot Wi-Fi, `http://192.168.43.1:8080` → OnBot Java. **Download a copy of all your team's code** (just in case) | the copy on the laptop |
 | 0.2 | If ASA 1.4 was installed: delete its files `Rule`, `Live`, `Recorder`, `Ftc`, `Dashboard`, `WpiLog`, `BatteryHealth`, `CenterOfGravity` | the files are gone |
-| 0.3 | Get this repository (`git clone https://github.com/stanchevicid-hash/asa-blackbox` or Code → Download ZIP). Upload all 17 files from its `onbot/` folder into `teamcode` (no subfolders). Build | "Build successful". On "bad source file", press Build again (up to 3 times) |
+| 0.3 | Get this repository (`git clone https://github.com/stanchevicid-hash/asa-blackbox` or Code → Download ZIP). Upload all 19 files from its `onbot/` folder into `teamcode` (no subfolders). Build | "Build successful". On "bad source file", press Build again (up to 3 times) |
 | 0.4 | Driver Hub: ⋮ → **Restart Robot** | **ASA Black Box** is in the program list |
 
 ## 1. The 7 main steps (from the README)
@@ -88,6 +88,16 @@ A code review found these bugs. The fixes pass the tests on a computer, but nobo
 | 2.7.1 | ASA Black Box, INIT, **B** until "Competition mode (B): ● ON" | the page in the phone stops answering within seconds |
 | 2.7.2 | Restart Robot, INIT again | still "● ON" (remembered); the page does not open |
 | 2.7.3 | Run your TeleOp, then **B** → OFF and open the page | the recording of that run is there |
+
+### 2.8 Pre-match (new)
+
+| # | Do | You should see |
+|---|---|---|
+| 2.8.1 | ASA Black Box, **LB / RB** to "Pre-match", INIT | within a few seconds: "Code vs configuration", "Robot", "Last match" with green / yellow / red lines |
+| 2.8.2 | In OnBot Java, change one name in your TeleOp (e.g. `"leftFront"` → `"leftFrnt"`), Build, INIT Pre-match again | red "YourTeleOp.java:<line> "leftFrnt" is not in the configuration: did you mean "leftFront"?". Then change it back and Build |
+| 2.8.3 | Robot on the stand, START, **hold A**; let go halfway | each motor turns briefly in turn; letting go stops everything at once; each motor gets a line (current, encoder direction) |
+| 2.8.4 | After the run of step 5, INIT Pre-match | "Last match": your TeleOp's name and time, and its problems or "no problems recorded" |
+| 2.8.5 | After 2.8.3, run your own TeleOp | it drives exactly as before (motor modes were put back) |
 
 ## 3. "Remove ASA" (at the very end, on a copy or when you no longer need ASA)
 

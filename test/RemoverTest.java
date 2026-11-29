@@ -16,8 +16,8 @@ public class RemoverTest {
         if (!ok) failures++;
     }
 
-    /** The OnBot bundle's 17 files, as onbot.py names them. */
-    static final String[] LIB = {"AsaAutoRecorder", "AsaBlackBoxOpMode", "AsaCenterOfGravity", "AsaHealthCheck", "AsaRemover",
+    /** The OnBot bundle's 19 files, as onbot.py names them. */
+    static final String[] LIB = {"AsaAutoRecorder", "AsaBlackBoxOpMode", "AsaCenterOfGravity", "AsaHealthCheck", "AsaPreMatch", "AsaPreMatchCheck", "AsaRemover",
             "AsaBatteryHealth", "BlackBox", "AsaCenterOfGravityMath", "FtcBlackBox", "AsaRule", "AsaWeb", "AsaWebPage", "AsaDashboard",
             "AsaFtc", "AsaLive", "AsaRecorder", "AsaWpiLog"};
 

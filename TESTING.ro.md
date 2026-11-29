@@ -17,7 +17,7 @@ La fiecare ⚠️ și ❌ faceți o poză la ecranul Driver Hub și/sau la pagin
 |---|---|---|
 | 0.1 | Laptopul în Wi-Fi-ul robotului, `http://192.168.43.1:8080` → OnBot Java. **Descărcați o copie a întregului cod al echipei** (pentru orice eventualitate) | copia pe laptop |
 | 0.2 | Dacă era instalat ASA 1.4: ștergeți fișierele lui `Rule`, `Live`, `Recorder`, `Ftc`, `Dashboard`, `WpiLog`, `BatteryHealth`, `CenterOfGravity` | fișierele nu mai sunt |
-| 0.3 | Luați acest repository (`git clone https://github.com/stanchevicid-hash/asa-blackbox` sau Code → Download ZIP). Încărcați în `teamcode` toate cele 17 fișiere din folderul lui `onbot/` (fără subfoldere). Build | „Build successful”. La „bad source file” apăsați Build din nou (până la 3 ori) |
+| 0.3 | Luați acest repository (`git clone https://github.com/stanchevicid-hash/asa-blackbox` sau Code → Download ZIP). Încărcați în `teamcode` toate cele 19 fișiere din folderul lui `onbot/` (fără subfoldere). Build | „Build successful”. La „bad source file” apăsați Build din nou (până la 3 ori) |
 | 0.4 | Driver Hub: ⋮ → **Restart Robot** | **ASA Black Box** e în lista de programe |
 
 ## 1. Cei 7 pași principali (din README)
@@ -88,6 +88,16 @@ Le-a găsit o verificare a codului. Reparațiile trec testele pe calculator, dar
 | 2.7.1 | ASA Black Box, INIT, **B** până la „Competition mode (B): ● ON” | pagina din telefon nu mai răspunde în câteva secunde |
 | 2.7.2 | Restart Robot, din nou INIT | tot „● ON” (ținut minte); pagina nu se deschide |
 | 2.7.3 | Rulați TeleOp-ul, apoi **B** → OFF și deschideți pagina | înregistrarea rulării e acolo |
+
+### 2.8 „Înainte de meci” (nou)
+
+| # | Ce faceți | Ce trebuie să vedeți |
+|---|---|---|
+| 2.8.1 | ASA Black Box, **LB / RB** până la „Pre-match”, INIT | în câteva secunde: „Code vs configuration”, „Robot”, „Last match” cu rânduri verzi / galbene / roșii |
+| 2.8.2 | În OnBot Java schimbați un nume în TeleOp (de ex. `"leftFront"` → `"leftFrnt"`), Build, din nou INIT „Pre-match” | roșu „TeleOp.java:<rând> "leftFrnt" is not in the configuration: did you mean "leftFront"?”. Apoi puneți numele la loc și Build |
+| 2.8.3 | Robotul pe suport, START, **țineți A**; la jumătate eliberați | motoarele se rotesc puțin pe rând; eliberat — totul se oprește; fiecare motor are un rând (curent, sensul encoderului) |
+| 2.8.4 | După rularea de la pasul 5, INIT „Pre-match” | „Last match”: numele TeleOp-ului și ora, problemele lui sau „no problems recorded” |
+| 2.8.5 | După 2.8.3 rulați TeleOp-ul | merge exact ca înainte (modurile motoarelor au revenit) |
 
 ## 3. „Șterge ASA” (la final, pe o copie sau când nu mai aveți nevoie de ASA)
 

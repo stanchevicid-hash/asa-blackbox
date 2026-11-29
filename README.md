@@ -134,12 +134,14 @@ and no encoder cable was plugged in.*
 ## The ready-made program on the Driver Hub
 
 **ASA Black Box** appears in the Driver Hub's OpMode list as soon as the library is installed. No code to write.
-At INIT: **LB / RB** picks the mode, **X** the language (EN, RU, RO), **Y** switches the automatic recording, then
+At INIT: **LB / RB** picks the mode, **X** the language (EN, RU, RO), **Y** switches the automatic recording, **B**
+competition mode, then
 the mode's own settings. The screen also shows whether every match is recorded, the newest recording and the page
 address. Press START.
 
 | Mode | What it does |
 |---|---|
+| **Pre-match** | 20 s in the pits, Driver Hub only (allowed at events). Before START: your OnBot Java code against the robot's configuration (every `hardwareMap.get` name: "Drive.java:9 \"rightfront\" is not in the configuration: did you mean \"rightFront\"?", or "claw is a Servo, the code asks for DcMotor", the exact cause of "Unable to find a hardware device"); a file with none of its names in this configuration is one yellow line (another robot's program); battery, every hub, IMU; and the last match's problems in plain words. After START, **hold A**: each motor turns briefly (0.3, 0.6 s), release = stop; current and encoder direction per motor; motor modes are restored afterwards. Android Studio code is not on the robot, so only OnBot Java code is checked. |
 | **Health check** | Every hub (answering, temperature, voltage), each battery's health from past sessions, and every motor: **Y** turns every motor in turn by itself (0.3 power, 1.5 s each; B stops), or hold A / B to turn the selected one. It tells for each motor: current, encoder counting, direction. INIT: dpad left/right = which battery is in. |
 | **Recording test** | Runs a loop like yours 4 s without and 4 s with the automatic recording, twice, and shows the difference in loop time, how many samples were recorded and whether every encoder was read. No motor turns. The test recording is deleted. |
 | **Remove ASA** | After A + B are held for 3 s: stops the recording and the page, deletes the folder `FIRST/asa` and the library's own files in OnBot Java (only files marked as ASA). Your code and ASA SysId stay; if your code uses Black Box, nothing is deleted. See "Remove ASA completely". |
@@ -152,7 +154,7 @@ address. Press START.
 FtcRobotController project. The files land in `TeamCode/src/main/java/org/asa/tools/`. Or copy `src/org` there yourself.
 
 **OnBot Java (easiest):** download `asa-blackbox-onbot.zip` from the same release (or take the [`onbot/`](https://github.com/stanchevicid-hash/asa-blackbox/tree/main/onbot) folder of this
-repository), unzip it, and upload all 17 files
+repository), unzip it, and upload all 19 files
 into your usual `teamcode` folder in OnBot Java (no subfolders). Press Build. If the first build fails with
 "bad source file", press Build again: OnBot Java sometimes needs a second build after new files arrive.
 
@@ -284,7 +286,7 @@ What it does not do:
 - with ASA SysId installed, the files it shares stay and SysId keeps working;
 - files of an older version without the mark are named for you to check, not deleted.
 
-**By hand.** OnBot Java: delete the 17 files `AsaAutoRecorder` `AsaBatteryHealth` `AsaBlackBoxOpMode` `AsaCenterOfGravity` `AsaCenterOfGravityMath` `AsaDashboard` `AsaFtc` `AsaHealthCheck` `AsaLive` `AsaRecorder` `AsaRemover` `AsaRule` `AsaWeb` `AsaWebPage` `AsaWpiLog` `BlackBox` `FtcBlackBox` (`.java`), Build. Android Studio: delete the folder
+**By hand.** OnBot Java: delete the 19 files `AsaAutoRecorder` `AsaBatteryHealth` `AsaBlackBoxOpMode` `AsaCenterOfGravity` `AsaCenterOfGravityMath` `AsaDashboard` `AsaFtc` `AsaHealthCheck` `AsaLive` `AsaPreMatch` `AsaPreMatchCheck` `AsaRecorder` `AsaRemover` `AsaRule` `AsaWeb` `AsaWebPage` `AsaWpiLog` `BlackBox` `FtcBlackBox` (`.java`), Build. Android Studio: delete the folder
 `TeamCode/src/main/java/org/asa` (with ASA SysId there too, keep `core`, `ftc/AsaWeb*`, `ftc/Ftc.java`, `sysid`), reinstall
 the app. Then **Restart Robot**.
 

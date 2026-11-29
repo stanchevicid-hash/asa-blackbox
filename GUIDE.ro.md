@@ -28,7 +28,7 @@ Aveți nevoie de ambele biblioteci? Dezarhivați ambele arhive. Fișierele comun
 ### OnBot Java (din browser, fără Android Studio)
 
 **Cel mai simplu:** descărcați din release `asa-blackbox-onbot.zip` (sau luați folderul [`onbot/`](https://github.com/stanchevicid-hash/asa-blackbox/tree/main/onbot) din repository),
-dezarhivați și încărcați toate cele 17 fișiere în
+dezarhivați și încărcați toate cele 19 fișiere în
 folderul obișnuit `teamcode` din OnBot Java, fără subfoldere. Apăsați Build. Dacă prima compilare nu reușește
 („bad source file”), apăsați Build încă o dată.
 
@@ -86,14 +86,34 @@ vechi.
 
 | Buton | Ce face |
 |---|---|
-| **LB / RB** | alegeți modul: **Verificare robot**, **Centrul de greutate**, **Test înregistrare** (secțiunea 1) sau **Șterge ASA** (secțiunea 8) |
+| **LB / RB** | alegeți modul: **Înainte de meci**, **Verificare robot**, **Centrul de greutate**, **Test înregistrare** (secțiunea 1) sau **Șterge ASA** (secțiunea 8) |
 | **X** | limba: EN → RU → RO. Pagina web va fi în aceeași limbă |
 | **Y** | înregistrarea automată a meciurilor: PORNIT / OPRIT (secțiunea 3) |
+| **B** | modul competiție: PORNIT / OPRIT (secțiunea 3, regula R704) |
 | dpad | setările modului ales (vezi mai jos) |
 
 Programul ține minte modul și limba până data viitoare. Pe ecranul INIT se vede dacă fiecare meci se înregistrează, ultima înregistrare și adresa paginii cu rezultate.
 
-### Modul „Verificare robot”: înainte de meci
+### Modul „Înainte de meci”: 20 de secunde în boxe
+
+Tot ce pierde cel mai des un meci se verifică înainte de START, pe ecranul Driver Hub, fără Wi-Fi (deci se poate la
+competiție, regula R704 D):
+
+- **Cod și configurație.** Programul citește codul vostru din OnBot Java, găsește fiecare nume din
+  `hardwareMap.get(...)`, `hardwareMap.dcMotor.get(...)` etc. și îl compară cu configurația activă. Roșu:
+  „Drive.java:9 „rightfront” nu e în configurație: poate „rightFront”?” sau „claw e Servo în configurație, codul
+  cere DcMotor”. Exact asta face INIT să cadă cu „Unable to find a hardware device”. Dacă un fișier nu are niciun
+  nume din configurație, e un singur rând galben: probabil un program pentru alt robot. Numele formate în timpul
+  programului (`NAMES[i]`) nu se verifică, și scrie asta. Codul din Android Studio nu e pe robot: se verifică doar
+  OnBot Java.
+- **Bateria** (12,5 V și peste — verde, sub 12,0 — roșu), **fiecare hub** (răspunde, tensiune), **IMU** (răspunde).
+- **Ultimul meci:** ce a mers prost în ultima înregistrare, în cuvinte simple: „leftLift: s-a blocat (1:12, 2×)”.
+
+După START **țineți A**: fiecare motor se rotește puțin pe rând (putere 0,3, 0,6 s); eliberați A — totul se oprește.
+Pentru fiecare motor: are curent și numără encoderul în sensul bun. Robotul pe suport sau cu loc liber. La ieșire
+modurile motoarelor revin cum erau.
+
+### Modul „Verificare robot”: detaliat
 
 | Când | Buton | Ce face |
 |---|---|---|
@@ -469,7 +489,7 @@ Ce nu face butonul:
 - dacă e instalat ASA SysId, fișierele comune rămân și SysId merge în continuare;
 - fișierele dintr-o versiune veche, fără marcaj, nu le șterge, ci le numește ca să le verificați voi.
 
-**Manual.** OnBot Java: ștergeți cele 17 fișiere `AsaAutoRecorder` `AsaBatteryHealth` `AsaBlackBoxOpMode` `AsaCenterOfGravity` `AsaCenterOfGravityMath` `AsaDashboard` `AsaFtc` `AsaHealthCheck` `AsaLive` `AsaRecorder` `AsaRemover` `AsaRule` `AsaWeb` `AsaWebPage` `AsaWpiLog` `BlackBox` `FtcBlackBox` (`.java`), apăsați Build. Android Studio: ștergeți folderul
+**Manual.** OnBot Java: ștergeți cele 19 fișiere `AsaAutoRecorder` `AsaBatteryHealth` `AsaBlackBoxOpMode` `AsaCenterOfGravity` `AsaCenterOfGravityMath` `AsaDashboard` `AsaFtc` `AsaHealthCheck` `AsaLive` `AsaPreMatch` `AsaPreMatchCheck` `AsaRecorder` `AsaRemover` `AsaRule` `AsaWeb` `AsaWebPage` `AsaWpiLog` `BlackBox` `FtcBlackBox` (`.java`), apăsați Build. Android Studio: ștergeți folderul
 `TeamCode/src/main/java/org/asa` (dacă acolo e și ASA SysId, lăsați `core`, `ftc/AsaWeb*`, `ftc/Ftc.java`, `sysid`),
 instalați din nou aplicația. Apoi **Restart Robot**.
 

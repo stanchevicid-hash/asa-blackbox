@@ -26,7 +26,7 @@ public final class AsaRemover {
     public static final String MARK = "// ASA Black Box library file";
 
     /** Black Box only (with the names the OnBot bundle gives them, "Asa..." in front of ordinary names). */
-    static final List<String> OWN = Arrays.asList("AsaAutoRecorder", "AsaBlackBoxOpMode", "AsaCenterOfGravity", "AsaHealthCheck",
+    static final List<String> OWN = Arrays.asList("AsaAutoRecorder", "AsaBlackBoxOpMode", "AsaCenterOfGravity", "AsaHealthCheck", "AsaPreMatch", "AsaPreMatchCheck",
             "AsaRemover", "BatteryHealth", "BlackBox", "CenterOfGravity", "FtcBlackBox", "Rule",
             "AsaBatteryHealth", "AsaCenterOfGravityMath", "AsaRule");
     /** Also used by ASA SysId. */

@@ -17,7 +17,7 @@
 |---|---|---|
 | 0.1 | Ноутбук в Wi-Fi робота, `http://192.168.43.1:8080` → OnBot Java. **Скачайте копию всего кода команды** (на всякий случай) | копия на ноутбуке |
 | 0.2 | Если стояла ASA 1.4: удалите её файлы `Rule`, `Live`, `Recorder`, `Ftc`, `Dashboard`, `WpiLog`, `BatteryHealth`, `CenterOfGravity` | файлов нет |
-| 0.3 | Скачайте репозиторий (`git clone https://github.com/stanchevicid-hash/asa-blackbox` или Code → Download ZIP). Загрузите в `teamcode` все 17 файлов из его папки `onbot/` (без подпапок). Build | «Build successful». Если «bad source file», нажмите Build ещё раз (бывает до 3 раз) |
+| 0.3 | Скачайте репозиторий (`git clone https://github.com/stanchevicid-hash/asa-blackbox` или Code → Download ZIP). Загрузите в `teamcode` все 19 файлов из его папки `onbot/` (без подпапок). Build | «Build successful». Если «bad source file», нажмите Build ещё раз (бывает до 3 раз) |
 | 0.4 | Driver Hub: ⋮ → **Restart Robot** | в списке программ есть **ASA Black Box** |
 
 ## 1. Основные 7 шагов (из README)
@@ -88,6 +88,16 @@
 | 2.7.1 | ASA Black Box, INIT, **B** до «Competition mode (B): ● ON» | страница в телефоне перестаёт отвечать за несколько секунд |
 | 2.7.2 | Restart Robot, снова INIT | по-прежнему «● ON» (запомнилось); страница не открывается |
 | 2.7.3 | Запустить свой TeleOp, потом **B** → OFF и открыть страницу | запись этого запуска на месте |
+
+### 2.8 «Перед матчем» (новое)
+
+| # | Что сделать | Что должно быть |
+|---|---|---|
+| 2.8.1 | ASA Black Box, **LB / RB** до «Pre-match», INIT | через несколько секунд разделы «Code vs configuration», «Robot», «Last match» с зелёными / жёлтыми / красными строками |
+| 2.8.2 | В OnBot Java поменяйте одно имя в своём TeleOp (например `"leftFront"` → `"leftFrnt"`), Build, снова INIT «Pre-match» | красное «ВашTeleOp.java:<строка> "leftFrnt" is not in the configuration: did you mean "leftFront"?». Потом верните имя и Build |
+| 2.8.3 | Робот на подставке, START, **держите A**; на середине отпустите | моторы по очереди чуть проворачиваются; отпустили — всё сразу стоит; у каждого мотора строка (ток, направление энкодера) |
+| 2.8.4 | После езды из шага 5 — INIT «Pre-match» | «Last match»: имя вашего TeleOp и время, его проблемы или «no problems recorded» |
+| 2.8.5 | После 2.8.3 запустите свой TeleOp | ездит точно как раньше (режимы моторов вернулись) |
 
 ## 3. «Удалить ASA» (делать в конце, на копии или когда ASA больше не нужна)
 
