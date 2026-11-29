@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.5.1 (not released yet)
+## 1.5.1 (2026-11-30)
+
+Not yet run on a real robot either: the robot test of 1.5.0 and 1.5.1 is under way.
 
 - **New mode "Pre-match" (first in the list): 20 s in the pits, on the Driver Hub only.** Before START: the team's
   OnBot Java code against the robot's active configuration, every `hardwareMap` name (`get(X.class, "n")`,

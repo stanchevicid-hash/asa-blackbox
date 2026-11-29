@@ -38,9 +38,9 @@ Made by **ASA, FTC team 28284**. MIT license, free for every team.
   the program commanded and what the robot did: sticks pushed with no drive power, power flipping + / − many times a
   second, an encoder counting against its power are **in the code**; no current, a stall, friction, a weak battery
   are **in the robot**.
-- **Driver Hub**: warnings in telemetry. **Results page** at `http://192.168.43.1:8099/`, started by itself:
+- **Driver Hub**: warnings in telemetry. **Results page** at `http://192.168.43.1:8099/` (with competition mode off, **B**):
   live graphs while the robot drives, then each session in plain words with graphs and event markers.
-- **FTC Dashboard**: if your team uses it, every signal shows up there as a live graph automatically.
+- **FTC Dashboard**: if your team uses it (at the workshop: competition mode off), every signal shows up there as a live graph automatically.
   It is found at runtime, so there is no dependency to add.
 - **AdvantageScope**: each session downloads as a `.wpilog` from the web UI and opens in
   [AdvantageScope](https://github.com/Mechanical-Advantage/AdvantageScope) with every signal in a tree and the
@@ -111,7 +111,8 @@ your own values (targets, states) or your events: for those, add the 4 lines bel
 
 ## Where to see the results
 
-The page starts by itself in every Black Box program (`attachAll` starts it). The Driver Hub shows the line
+With competition mode off (**B** in the INIT of "ASA Black Box"), the page starts by itself in every Black Box program
+(`attachAll` starts it). The Driver Hub shows the line
 `RESULTS: phone/laptop on the robot Wi-Fi, open http://192.168.43.1:8099/`.
 Connect a phone or laptop to the robot Wi-Fi and open that address once (the phone has no internet while it is on the
 robot Wi-Fi; the Driver Hub's own browser works too). Keep the page open, it follows the robot:

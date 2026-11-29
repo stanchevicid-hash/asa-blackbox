@@ -289,7 +289,7 @@ bb.update();
 ### Unde vedeți rezultatele
 
 - **Driver Hub**: ultimele avertismente direct în telemetrie.
-- **Pagina web** pornește singură în orice program cu Black Box. Conectați un telefon sau un laptop la Wi-Fi-ul
+- **Pagina web** (cu modul competiție oprit, **B**) pornește singură în orice program cu Black Box. Conectați un telefon sau un laptop la Wi-Fi-ul
   robotului și deschideți `http://192.168.43.1:8099/` (Driver Hub scrie adresa pe rândul „REZULTATE”). Deschideți-o o
   dată și lăsați-o deschisă: pagina urmărește singură robotul:
   - **programul a pornit** → fila **„Acum”**: grafice live din ultimele 60 s (baterie, curenții motoarelor, timpul
@@ -306,7 +306,7 @@ bb.update();
   Graficele sunt exacte: fiecare pixel desenează minimul și maximul tuturor punctelor care cad în el, așa că și un vârf
   de un singur ciclu (stall, cădere de baterie) se vede pe o înregistrare de 4 minute. Treceți cu mouse-ul peste grafic
   ca să vedeți timpul și valoarea. Limba paginii e cea aleasă pe Driver Hub (X) și se schimbă cu RU / RO / EN.
-- **FTC Dashboard**: dacă îl aveți instalat, toate semnalele apar singure acolo ca grafice.
+- **FTC Dashboard**: dacă îl aveți instalat (în atelier, modul competiție oprit), toate semnalele apar singure acolo ca grafice.
 - **AdvantageScope**: de pe pagina web, fiecare sesiune se descarcă ca `.wpilog` și se deschide în
   [AdvantageScope](https://github.com/Mechanical-Advantage/AdvantageScope).
 - **Fișiere** pe Control Hub, în `/sdcard/FIRST/asa/`:
